@@ -1,0 +1,41 @@
+{
+  "topics": [
+    {
+      "topicArn": "arn:aws:sns:eu-west-1:123456789012:checkout-alerts",
+      "attributes": {"KmsMasterKeyId": "alias/aws/sns"},
+      "tags": {"owner": "payments", "env": "prod"},
+      "policy": {
+        "Statement": [
+          {"Effect": "Allow",
+           "Principal": {"AWS": "arn:aws:iam::123456789012:root"},
+           "Action": "sns:Publish",
+           "Resource": "arn:aws:sns:eu-west-1:123456789012:checkout-alerts"}
+        ]
+      }
+    },
+    {
+      "topicArn": "arn:aws:sns:eu-west-1:123456789012:legacy-events",
+      "attributes": {},
+      "tags": {},
+      "policy": {
+        "Statement": [
+          {"Effect": "Allow", "Principal": "*", "Action": "sns:Publish",
+           "Resource": "arn:aws:sns:eu-west-1:123456789012:legacy-events"}
+        ]
+      }
+    },
+    {
+      "topicArn": "arn:aws:sns:eu-west-1:123456789012:partner-feed",
+      "attributes": {"KmsMasterKeyId": "alias/aws/sns"},
+      "tags": {"owner": "integrations"},
+      "policy": {
+        "Statement": [
+          {"Effect": "Allow",
+           "Principal": {"AWS": "arn:aws:iam::999999999999:root"},
+           "Action": "sns:Publish",
+           "Resource": "arn:aws:sns:eu-west-1:123456789012:partner-feed"}
+        ]
+      }
+    }
+  ]
+}
